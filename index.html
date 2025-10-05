@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Board Application</title>
+  <!-- React & Babel CDN -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6/babel.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f7f7f7;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .job-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+    .job-card {
+      background: #fff;
+      padding: 16px;
+      width: 300px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .job-card:hover {
+      transform: scale(1.02);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #eee;
+      font-size: 0.8em;
+      margin-bottom: 8px;
+    }
+    .high {
+      color: darkgreen;
+      font-weight: bold;
+    }
+    button {
+      padding: 8px 12px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h1>💼 Job Board</h1>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    // JobCard Component
+    function JobCard({ title, company, location, salary, isRemote }) {
+      const borderStyle = isRemote ? { border: "2px solid green" } : {};
+      return (
+        <div className="job-card" style={borderStyle}>
+          <h2>{title}</h2>
+          <p><strong>Company:</strong> {company}</p>
+          <p><strong>Location:</strong> {location}</p>
+
+          {/* Conditional Rendering */}
+          {isRemote && <span className="badge">🌐 Remote Job</span>}
+          <p>
+            {salary > 100000 ? (
+              <span className="high">💰 High Paying Job</span>
+            ) : (
+              <span>Standard Salary</span>
+            )}
+          </p>
+          <p><strong>Salary:</strong> ${salary.toLocaleString()}</p>
+          <button>Apply</button>
+        </div>
+      );
+    }
+
+    // JobList Component
+    function JobList() {
+      const jobs = [
+        { id: 1, title: "Frontend Developer", company: "TechSoft", location: "Bangalore", isRemote: true, salary: 120000 },
+        { id: 2, title: "Backend Engineer", company: "CodeWorks", location: "Hyderabad", isRemote: false, salary: 95000 },
+        { id: 3, title: "Full Stack Developer", company: "InnovateX", location: "Remote", isRemote: true, salary: 110000 },
+        { id: 4, title: "Data Analyst", company: "DataPro", location: "Chennai", isRemote: false, salary: 80000 }
+      ];
+
+      return (
+        <div className="job-list">
+          {jobs.map(job => (
+            <JobCard 
+              key={job.id}
+              title={job.title}
+              company={job.company}
+              location={job.location}
+              salary={job.salary}
+              isRemote={job.isRemote}
+            />
+          ))}
+        </div>
+      );
+    }
+
+    // Render App
+    ReactDOM.createRoot(document.getElementById("root")).render(<JobList />);
+  </script>
+</body>
+</html>
